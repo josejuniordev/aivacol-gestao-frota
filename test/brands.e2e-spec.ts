@@ -37,7 +37,7 @@ describe('Brands (e2e)', () => {
     createdId = response.body.id;
     expect(response.body).toMatchObject({
       name: brandName,
-      createdBy: 'aivacol',
+      createdBy: { nickname: 'aivacol' },
     });
     expect(response.body.createdAt).toBeDefined();
     expect(response.body.updatedAt).toBeDefined();

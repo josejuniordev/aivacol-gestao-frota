@@ -47,9 +47,7 @@ export class BrandsController {
     @Body() dto: CreateBrandDto,
     @CurrentUser() user: AuthenticatedUser,
   ): Promise<Brand> {
-    return this.createBrand.execute(
-      new CreateBrandCommand(dto.name, user.nickname),
-    );
+    return this.createBrand.execute(new CreateBrandCommand(dto.name, user.id));
   }
 
   @Put(':id')

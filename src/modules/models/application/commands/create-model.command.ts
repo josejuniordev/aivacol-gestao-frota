@@ -2,6 +2,6 @@ export class CreateModelCommand {
   constructor(
     readonly name: string,
     readonly brandId: number,
-    readonly createdBy: string,
+    readonly createdById: number,
   ) {}
 }

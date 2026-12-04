@@ -21,7 +21,7 @@ export function buildModel(overrides: Partial<Model> = {}): Model {
     brand: { id: 1, name: 'Chevrolet' },
     createdAt: new Date('2026-01-01T00:00:00Z'),
     updatedAt: new Date('2026-01-01T00:00:00Z'),
-    createdBy: 'aivacol',
+    createdBy: { id: 1, nickname: 'aivacol' },
     ...overrides,
   };
 }

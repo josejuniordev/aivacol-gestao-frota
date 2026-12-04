@@ -20,7 +20,7 @@ describe('CreateVehicleUseCase', () => {
     '12345678900',
     2024,
     1,
-    'aivacol',
+    7,
   );
   const normalized = {
     licensePlate: 'ABC1D23',
@@ -47,7 +47,7 @@ describe('CreateVehicleUseCase', () => {
     });
     expect(vehicles.create).toHaveBeenCalledWith({
       ...normalized,
-      createdBy: 'aivacol',
+      createdById: 7,
     });
     expect(result).toEqual(buildVehicle());
   });

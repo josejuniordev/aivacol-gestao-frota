@@ -22,7 +22,9 @@ export abstract class VehicleRepository {
   abstract findByChassis(chassis: string): Promise<Vehicle | null>;
   abstract findByRenavam(renavam: string): Promise<Vehicle | null>;
   abstract search(criteria: VehicleSearchCriteria): Promise<Page<Vehicle>>;
-  abstract create(data: VehicleData & { createdBy: string }): Promise<Vehicle>;
+  abstract create(
+    data: VehicleData & { createdById: number },
+  ): Promise<Vehicle>;
   abstract update(id: number, data: VehicleData): Promise<Vehicle>;
   abstract remove(id: number): Promise<void>;
 }

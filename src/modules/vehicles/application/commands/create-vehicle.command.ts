@@ -5,6 +5,6 @@ export class CreateVehicleCommand {
     readonly renavam: string,
     readonly year: number,
     readonly modelId: number,
-    readonly createdBy: string,
+    readonly createdById: number,
   ) {}
 }

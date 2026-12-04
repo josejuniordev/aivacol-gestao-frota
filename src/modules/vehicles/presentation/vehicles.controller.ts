@@ -62,7 +62,7 @@ export class VehiclesController {
         dto.renavam,
         dto.year,
         dto.modelId,
-        user.nickname,
+        user.id,
       ),
     );
   }

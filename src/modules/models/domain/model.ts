@@ -1,3 +1,5 @@
+import { AuditUser } from '../../../shared/domain/audit-user';
+
 export interface ModelBrand {
   id: number;
   name: string;
@@ -10,5 +12,5 @@ export interface Model {
   brand: ModelBrand;
   createdAt: Date;
   updatedAt: Date;
-  createdBy: string;
+  createdBy: AuditUser;
 }

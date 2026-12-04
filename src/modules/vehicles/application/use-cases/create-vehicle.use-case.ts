@@ -24,6 +24,6 @@ export class CreateVehicleUseCase implements UseCase<
       modelId: command.modelId,
     });
 
-    return this.vehicles.create({ ...data, createdBy: command.createdBy });
+    return this.vehicles.create({ ...data, createdById: command.createdById });
   }
 }

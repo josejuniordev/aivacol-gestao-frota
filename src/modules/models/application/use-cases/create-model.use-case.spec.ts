@@ -26,14 +26,14 @@ describe('CreateModelUseCase', () => {
     models.create.mockResolvedValue(buildModel());
 
     const result = await useCase.execute(
-      new CreateModelCommand(' Tracker ', 1, 'aivacol'),
+      new CreateModelCommand(' Tracker ', 1, 7),
     );
 
     expect(models.findByNameAndBrand).toHaveBeenCalledWith('Tracker', 1);
     expect(models.create).toHaveBeenCalledWith({
       name: 'Tracker',
       brandId: 1,
-      createdBy: 'aivacol',
+      createdById: 7,
     });
     expect(result).toEqual(buildModel());
   });
@@ -42,7 +42,7 @@ describe('CreateModelUseCase', () => {
     brands.findById.mockResolvedValue(null);
 
     await expect(
-      useCase.execute(new CreateModelCommand('Tracker', 99, 'aivacol')),
+      useCase.execute(new CreateModelCommand('Tracker', 99, 7)),
     ).rejects.toBeInstanceOf(BusinessRuleError);
     expect(models.create).not.toHaveBeenCalled();
   });
@@ -52,7 +52,7 @@ describe('CreateModelUseCase', () => {
     models.findByNameAndBrand.mockResolvedValue(buildModel());
 
     await expect(
-      useCase.execute(new CreateModelCommand('Tracker', 1, 'aivacol')),
+      useCase.execute(new CreateModelCommand('Tracker', 1, 7)),
     ).rejects.toBeInstanceOf(ConflictError);
     expect(models.create).not.toHaveBeenCalled();
   });

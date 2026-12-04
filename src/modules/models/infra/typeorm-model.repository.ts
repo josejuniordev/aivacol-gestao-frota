@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { FindOptionsWhere, Raw, Repository } from 'typeorm';
 import { Page } from '../../../shared/application/pagination';
+import { toAuditUser } from '../../../shared/infra/database/audit-user.mapper';
 import { Model } from '../domain/model';
 import {
   ModelData,
@@ -10,7 +11,7 @@ import {
 } from '../domain/model.repository';
 import { ModelEntity } from './model.entity';
 
-const WITH_BRAND = { brand: true };
+const WITH_BRAND_AND_CREATOR = { brand: true, createdBy: true };
 
 export function toModel(entity: ModelEntity): Model {
   return {
@@ -20,7 +21,7 @@ export function toModel(entity: ModelEntity): Model {
     brand: { id: entity.brand.id, name: entity.brand.name },
     createdAt: entity.createdAt,
     updatedAt: entity.updatedAt,
-    createdBy: entity.createdBy,
+    createdBy: toAuditUser(entity.createdBy),
   };
 }
 
@@ -34,7 +35,7 @@ export class TypeOrmModelRepository implements ModelRepository {
   async findById(id: number): Promise<Model | null> {
     const entity = await this.repository.findOne({
       where: { id },
-      relations: WITH_BRAND,
+      relations: WITH_BRAND_AND_CREATOR,
     });
     return entity && toModel(entity);
   }
@@ -45,7 +46,7 @@ export class TypeOrmModelRepository implements ModelRepository {
   ): Promise<Model | null> {
     const entity = await this.repository.findOne({
       where: { name, brandId },
-      relations: WITH_BRAND,
+      relations: WITH_BRAND_AND_CREATOR,
     });
     return entity && toModel(entity);
   }
@@ -63,7 +64,7 @@ export class TypeOrmModelRepository implements ModelRepository {
 
     const [entities, total] = await this.repository.findAndCount({
       where,
-      relations: WITH_BRAND,
+      relations: WITH_BRAND_AND_CREATOR,
       order: { name: 'ASC', id: 'ASC' },
       skip: (criteria.page - 1) * criteria.limit,
       take: criteria.limit,
@@ -76,7 +77,7 @@ export class TypeOrmModelRepository implements ModelRepository {
     };
   }
 
-  async create(data: ModelData & { createdBy: string }): Promise<Model> {
+  async create(data: ModelData & { createdById: number }): Promise<Model> {
     const saved = await this.repository.save(this.repository.create(data));
     return this.loadExisting(saved.id);
   }
@@ -103,7 +104,7 @@ export class TypeOrmModelRepository implements ModelRepository {
   private async loadExisting(id: number): Promise<Model> {
     const entity = await this.repository.findOneOrFail({
       where: { id },
-      relations: WITH_BRAND,
+      relations: WITH_BRAND_AND_CREATOR,
     });
     return toModel(entity);
   }

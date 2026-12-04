@@ -17,13 +17,13 @@ describe('CreateBrandUseCase', () => {
     brands.create.mockResolvedValue(buildBrand());
 
     const result = await useCase.execute(
-      new CreateBrandCommand('  Chevrolet  ', 'aivacol'),
+      new CreateBrandCommand('  Chevrolet  ', 7),
     );
 
     expect(brands.findByName).toHaveBeenCalledWith('Chevrolet');
     expect(brands.create).toHaveBeenCalledWith({
       name: 'Chevrolet',
-      createdBy: 'aivacol',
+      createdById: 7,
     });
     expect(result).toEqual(buildBrand());
   });
@@ -32,7 +32,7 @@ describe('CreateBrandUseCase', () => {
     brands.findByName.mockResolvedValue(buildBrand());
 
     await expect(
-      useCase.execute(new CreateBrandCommand('Chevrolet', 'aivacol')),
+      useCase.execute(new CreateBrandCommand('Chevrolet', 7)),
     ).rejects.toBeInstanceOf(ConflictError);
     expect(brands.create).not.toHaveBeenCalled();
   });

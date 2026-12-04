@@ -32,7 +32,7 @@ export class CreateModelUseCase implements UseCase<CreateModelCommand, Model> {
     return this.models.create({
       name,
       brandId: command.brandId,
-      createdBy: command.createdBy,
+      createdById: command.createdById,
     });
   }
 }

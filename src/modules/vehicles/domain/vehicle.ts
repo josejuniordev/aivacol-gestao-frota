@@ -1,3 +1,5 @@
+import { AuditUser } from '../../../shared/domain/audit-user';
+
 export interface VehicleModelSummary {
   id: number;
   name: string;
@@ -17,5 +19,5 @@ export interface Vehicle {
   model: VehicleModelSummary;
   createdAt: Date;
   updatedAt: Date;
-  createdBy: string;
+  createdBy: AuditUser;
 }

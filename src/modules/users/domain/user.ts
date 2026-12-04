@@ -6,5 +6,5 @@ export interface User {
   passwordHash: string;
   createdAt: Date;
   updatedAt: Date;
-  createdBy: string;
+  createdById: number | null;
 }

@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { FindOptionsWhere, Raw, Repository } from 'typeorm';
 import { Page } from '../../../shared/application/pagination';
+import { toAuditUser } from '../../../shared/infra/database/audit-user.mapper';
 import { Vehicle } from '../domain/vehicle';
 import {
   VehicleData,
@@ -10,7 +11,10 @@ import {
 } from '../domain/vehicle.repository';
 import { VehicleEntity } from './vehicle.entity';
 
-const WITH_MODEL_AND_BRAND = { model: { brand: true } };
+const WITH_MODEL_BRAND_AND_CREATOR = {
+  model: { brand: true },
+  createdBy: true,
+};
 
 function toVehicle(entity: VehicleEntity): Vehicle {
   return {
@@ -27,7 +31,7 @@ function toVehicle(entity: VehicleEntity): Vehicle {
     },
     createdAt: entity.createdAt,
     updatedAt: entity.updatedAt,
-    createdBy: entity.createdBy,
+    createdBy: toAuditUser(entity.createdBy),
   };
 }
 
@@ -73,7 +77,7 @@ export class TypeOrmVehicleRepository implements VehicleRepository {
 
     const [entities, total] = await this.repository.findAndCount({
       where,
-      relations: WITH_MODEL_AND_BRAND,
+      relations: WITH_MODEL_BRAND_AND_CREATOR,
       order: { licensePlate: 'ASC', id: 'ASC' },
       skip: (criteria.page - 1) * criteria.limit,
       take: criteria.limit,
@@ -86,7 +90,7 @@ export class TypeOrmVehicleRepository implements VehicleRepository {
     };
   }
 
-  async create(data: VehicleData & { createdBy: string }): Promise<Vehicle> {
+  async create(data: VehicleData & { createdById: number }): Promise<Vehicle> {
     const saved = await this.repository.save(this.repository.create(data));
     return this.loadExisting(saved.id);
   }
@@ -105,7 +109,7 @@ export class TypeOrmVehicleRepository implements VehicleRepository {
   ): Promise<Vehicle | null> {
     const entity = await this.repository.findOne({
       where,
-      relations: WITH_MODEL_AND_BRAND,
+      relations: WITH_MODEL_BRAND_AND_CREATOR,
     });
     return entity && toVehicle(entity);
   }
@@ -113,7 +117,7 @@ export class TypeOrmVehicleRepository implements VehicleRepository {
   private async loadExisting(id: number): Promise<Vehicle> {
     const entity = await this.repository.findOneOrFail({
       where: { id },
-      relations: WITH_MODEL_AND_BRAND,
+      relations: WITH_MODEL_BRAND_AND_CREATOR,
     });
     return toVehicle(entity);
   }

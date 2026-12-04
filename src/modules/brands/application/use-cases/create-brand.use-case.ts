@@ -16,6 +16,6 @@ export class CreateBrandUseCase implements UseCase<CreateBrandCommand, Brand> {
       throw new ConflictError(`Brand '${name}' already exists`);
     }
 
-    return this.brands.create({ name, createdBy: command.createdBy });
+    return this.brands.create({ name, createdById: command.createdById });
   }
 }

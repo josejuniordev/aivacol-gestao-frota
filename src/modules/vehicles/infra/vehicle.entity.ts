@@ -8,10 +8,10 @@ import {
 } from 'typeorm';
 import { AuditableEntity } from '../../../shared/infra/database/auditable.entity';
 import { ModelEntity } from '../../models/infra/model.entity';
-import { Vehicle } from '../domain/vehicle';
+import { UserEntity } from '../../users/infra/user.entity';
 
 @Entity('vehicles')
-export class VehicleEntity extends AuditableEntity implements Vehicle {
+export class VehicleEntity extends AuditableEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
@@ -37,4 +37,11 @@ export class VehicleEntity extends AuditableEntity implements Vehicle {
     foreignKeyConstraintName: 'FK_vehicles_model',
   })
   model: ModelEntity;
+
+  @ManyToOne(() => UserEntity, { nullable: false, onDelete: 'NO ACTION' })
+  @JoinColumn({
+    name: 'created_by',
+    foreignKeyConstraintName: 'FK_vehicles_created_by',
+  })
+  createdBy: UserEntity;
 }

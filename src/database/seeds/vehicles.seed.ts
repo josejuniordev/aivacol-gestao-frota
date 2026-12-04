@@ -12,6 +12,7 @@ import {
   normalizeLicensePlate,
   normalizeRenavam,
 } from '../../modules/vehicles/domain/vehicle-identifiers';
+import { UserEntity } from '../../modules/users/infra/user.entity';
 import { VehicleEntity } from '../../modules/vehicles/infra/vehicle.entity';
 import { DEFAULT_USER } from './users.seed';
 
@@ -52,10 +53,13 @@ export async function seedVehicles(
   dataSource: DataSource,
   vehicles: SeedVehicle[] = loadSeedVehicles(),
 ): Promise<number> {
-  const createdBy = DEFAULT_USER.nickname;
   let inserted = 0;
 
   await dataSource.transaction(async (manager) => {
+    const owner = await manager.getRepository(UserEntity).findOneByOrFail({
+      nickname: DEFAULT_USER.nickname,
+    });
+    const createdById = owner.id;
     const brands = manager.getRepository(BrandEntity);
     const models = manager.getRepository(ModelEntity);
     const vehicleRepository = manager.getRepository(VehicleEntity);
@@ -69,13 +73,13 @@ export async function seedVehicles(
       const brandName = item.brand.trim();
       const brand =
         (await brands.findOneBy({ name: brandName })) ??
-        (await brands.save(brands.create({ name: brandName, createdBy })));
+        (await brands.save(brands.create({ name: brandName, createdById })));
 
       const modelName = item.model.trim();
       const model =
         (await models.findOneBy({ name: modelName, brandId: brand.id })) ??
         (await models.save(
-          models.create({ name: modelName, brandId: brand.id, createdBy }),
+          models.create({ name: modelName, brandId: brand.id, createdById }),
         ));
 
       await vehicleRepository.save(
@@ -85,7 +89,7 @@ export async function seedVehicles(
           renavam: normalizeRenavam(item.renavam),
           year: item.year,
           modelId: model.id,
-          createdBy,
+          createdById,
         }),
       );
       inserted++;

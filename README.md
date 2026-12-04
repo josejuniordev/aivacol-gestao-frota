@@ -113,14 +113,14 @@ Decisões:
 - **Portas e adaptadores.** Os UseCases dependem de classes abstratas (`VehicleRepository`, `AccessTokenIssuer`, `AuditEventPublisher`). Os testes unitários trocam as implementações por mocks.
 - **Erros.** Os UseCases lançam erros de domínio. O filtro global converte: não encontrado em 404, duplicidade ou dependência existente em 409, regra violada em 422 e credenciais inválidas em 401. Falhas inesperadas retornam 500 sem detalhes.
 - **Migrations.** O schema é controlado só por migrations (`synchronize` desligado).
-- **`created_by`.** Guarda o `nickname` do usuário autenticado. Os dados criados pelo seed usam `system` (usuário) ou `aivacol` (veículos, models e brands).
+- **`created_by`.** É uma chave estrangeira para `users.id` e guarda o usuário autenticado que criou o registro. As respostas trazem o objeto `createdBy: { id, nickname }`. O usuário `aivacol` é criado pelo seed sem criador (`created_by` nulo), e os demais dados do seed são atribuídos a ele.
 - **Rota pública.** Todas as rotas exigem JWT, exceto `POST /auth/login` e `GET /health`. O `/health` não expõe dados e serve aos healthchecks do Docker.
 
 ## Modelo de dados
 
 `brands` 1 — N `models` 1 — N `vehicles`
 
-Todas as tabelas têm `created_at`, `updated_at` e `created_by`.
+Todas as tabelas têm `created_at`, `updated_at` e `created_by` (referência a `users.id`). Só o primeiro usuário, criado pelo seed, tem `created_by` nulo.
 
 - `brands`: `id`, `name` (único).
 - `models`: `id`, `name`, `brand_id` (obrigatório). O nome é único dentro da marca.

@@ -6,7 +6,6 @@ export const DEFAULT_USER = {
   nickname: 'aivacol',
   name: 'Aivacol',
   email: 'aivacol@aivacol.com',
-  createdBy: 'system',
 };
 
 export async function seedDefaultUser(

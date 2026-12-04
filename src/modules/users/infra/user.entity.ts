@@ -1,9 +1,15 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
-import { AuditableEntity } from '../../../shared/infra/database/auditable.entity';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
+import { TimestampedEntity } from '../../../shared/infra/database/timestamped.entity';
 import { User } from '../domain/user';
 
 @Entity('users')
-export class UserEntity extends AuditableEntity implements User {
+export class UserEntity extends TimestampedEntity implements User {
   @PrimaryGeneratedColumn()
   id: number;
 
@@ -18,4 +24,14 @@ export class UserEntity extends AuditableEntity implements User {
 
   @Column({ name: 'password_hash', type: 'nvarchar', length: 100 })
   passwordHash: string;
+
+  @Column({ name: 'created_by', type: 'int', nullable: true })
+  createdById: number | null;
+
+  @ManyToOne(() => UserEntity, { nullable: true, onDelete: 'NO ACTION' })
+  @JoinColumn({
+    name: 'created_by',
+    foreignKeyConstraintName: 'FK_users_created_by',
+  })
+  createdBy: UserEntity | null;
 }

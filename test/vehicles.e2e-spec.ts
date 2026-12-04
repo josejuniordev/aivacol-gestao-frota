@@ -64,7 +64,7 @@ describe('Vehicles (e2e)', () => {
       renavam: payload.renavam,
       year: payload.year,
       modelId,
-      createdBy: 'aivacol',
+      createdBy: { nickname: 'aivacol' },
       model: { id: modelId, brand: { id: brandId } },
     });
   });

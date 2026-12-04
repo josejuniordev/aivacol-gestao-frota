@@ -18,7 +18,7 @@ export abstract class ModelRepository {
     brandId: number,
   ): Promise<Model | null>;
   abstract search(criteria: ModelSearchCriteria): Promise<Page<Model>>;
-  abstract create(data: ModelData & { createdBy: string }): Promise<Model>;
+  abstract create(data: ModelData & { createdById: number }): Promise<Model>;
   abstract update(id: number, data: ModelData): Promise<Model>;
   abstract hasVehicles(id: number): Promise<boolean>;
   abstract remove(id: number): Promise<void>;

@@ -53,7 +53,7 @@ describe('Models (e2e)', () => {
       name: modelName,
       brandId,
       brand: { id: brandId, name: brandName },
-      createdBy: 'aivacol',
+      createdBy: { nickname: 'aivacol' },
     });
   });
 

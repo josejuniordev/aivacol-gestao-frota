@@ -25,7 +25,7 @@ export function buildVehicle(overrides: Partial<Vehicle> = {}): Vehicle {
     model: { id: 1, name: 'Tracker', brand: { id: 1, name: 'Chevrolet' } },
     createdAt: new Date('2026-01-01T00:00:00Z'),
     updatedAt: new Date('2026-01-01T00:00:00Z'),
-    createdBy: 'aivacol',
+    createdBy: { id: 1, nickname: 'aivacol' },
     ...overrides,
   };
 }

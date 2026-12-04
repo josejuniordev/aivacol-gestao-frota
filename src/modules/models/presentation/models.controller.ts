@@ -47,7 +47,7 @@ export class ModelsController {
     @CurrentUser() user: AuthenticatedUser,
   ): Promise<Model> {
     return this.createModel.execute(
-      new CreateModelCommand(dto.name, dto.brandId, user.nickname),
+      new CreateModelCommand(dto.name, dto.brandId, user.id),
     );
   }
 
