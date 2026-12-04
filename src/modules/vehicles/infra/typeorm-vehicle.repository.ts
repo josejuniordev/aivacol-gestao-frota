@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { FindOptionsWhere, Raw, Repository } from 'typeorm';
 import { Page } from '../../../shared/application/pagination';
+import { withTranslatedErrors } from '../../../shared/infra/database/persistence-errors';
 import { toAuditUser } from '../../../shared/infra/database/audit-user.mapper';
 import { Vehicle } from '../domain/vehicle';
 import {
@@ -14,6 +15,13 @@ import { VehicleEntity } from './vehicle.entity';
 const WITH_MODEL_BRAND_AND_CREATOR = {
   model: { brand: true },
   createdBy: true,
+};
+
+const CONSTRAINT_MESSAGES = {
+  UQ_vehicles_license_plate: 'License plate is already registered',
+  UQ_vehicles_chassis: 'Chassis is already registered',
+  UQ_vehicles_renavam: 'Renavam is already registered',
+  FK_vehicles_model: 'Model does not exist',
 };
 
 function toVehicle(entity: VehicleEntity): Vehicle {
@@ -91,17 +99,26 @@ export class TypeOrmVehicleRepository implements VehicleRepository {
   }
 
   async create(data: VehicleData & { createdById: number }): Promise<Vehicle> {
-    const saved = await this.repository.save(this.repository.create(data));
+    const saved = await withTranslatedErrors(
+      () => this.repository.save(this.repository.create(data)),
+      CONSTRAINT_MESSAGES,
+    );
     return this.loadExisting(saved.id);
   }
 
   async update(id: number, data: VehicleData): Promise<Vehicle> {
-    await this.repository.update({ id }, data);
+    await withTranslatedErrors(
+      () => this.repository.update({ id }, data),
+      CONSTRAINT_MESSAGES,
+    );
     return this.loadExisting(id);
   }
 
   async remove(id: number): Promise<void> {
-    await this.repository.delete({ id });
+    await withTranslatedErrors(
+      () => this.repository.delete({ id }),
+      CONSTRAINT_MESSAGES,
+    );
   }
 
   private async findOneWhere(

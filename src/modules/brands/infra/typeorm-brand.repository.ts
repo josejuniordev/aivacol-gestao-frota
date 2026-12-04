@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Raw, Repository } from 'typeorm';
 import { Page } from '../../../shared/application/pagination';
 import { toAuditUser } from '../../../shared/infra/database/audit-user.mapper';
+import { withTranslatedErrors } from '../../../shared/infra/database/persistence-errors';
 import { Brand } from '../domain/brand';
 import {
   BrandRepository,
@@ -11,6 +12,11 @@ import {
 import { BrandEntity } from './brand.entity';
 
 const WITH_CREATOR = { createdBy: true };
+
+const CONSTRAINT_MESSAGES = {
+  UQ_brands_name: 'Brand name is already registered',
+  FK_models_brand: 'Brand has models and cannot be removed',
+};
 
 function toBrand(entity: BrandEntity): Brand {
   return {
@@ -68,12 +74,18 @@ export class TypeOrmBrandRepository implements BrandRepository {
   }
 
   async create(data: { name: string; createdById: number }): Promise<Brand> {
-    const saved = await this.repository.save(this.repository.create(data));
+    const saved = await withTranslatedErrors(
+      () => this.repository.save(this.repository.create(data)),
+      CONSTRAINT_MESSAGES,
+    );
     return this.loadExisting(saved.id);
   }
 
   async update(id: number, data: { name: string }): Promise<Brand> {
-    await this.repository.update({ id }, data);
+    await withTranslatedErrors(
+      () => this.repository.update({ id }, data),
+      CONSTRAINT_MESSAGES,
+    );
     return this.loadExisting(id);
   }
 
@@ -88,7 +100,10 @@ export class TypeOrmBrandRepository implements BrandRepository {
   }
 
   async remove(id: number): Promise<void> {
-    await this.repository.delete({ id });
+    await withTranslatedErrors(
+      () => this.repository.delete({ id }),
+      CONSTRAINT_MESSAGES,
+    );
   }
 
   private async loadExisting(id: number): Promise<Brand> {
