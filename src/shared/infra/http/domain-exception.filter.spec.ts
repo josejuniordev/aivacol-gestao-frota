@@ -1,4 +1,4 @@
-import { ArgumentsHost, BadRequestException } from '@nestjs/common';
+import { ArgumentsHost, BadRequestException, Logger } from '@nestjs/common';
 import {
   BusinessRuleError,
   ConflictError,
@@ -40,6 +40,7 @@ describe('DomainExceptionFilter', () => {
   });
 
   it('hides details of unexpected errors', () => {
+    jest.spyOn(Logger.prototype, 'error').mockImplementation();
     const { status, body } = run(new Error('db password leaked'));
     expect(status).toHaveBeenCalledWith(500);
     expect(body.message).toBe('Internal server error');
