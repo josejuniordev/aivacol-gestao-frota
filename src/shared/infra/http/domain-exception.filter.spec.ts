@@ -1,6 +1,12 @@
-import { ArgumentsHost, BadRequestException, Logger } from '@nestjs/common';
+import {
+  ArgumentsHost,
+  BadRequestException,
+  HttpException,
+  Logger,
+} from '@nestjs/common';
 import {
   BusinessRuleError,
+  DomainError,
   ConflictError,
   InvalidCredentialsError,
   NotFoundError,
@@ -31,6 +37,28 @@ describe('DomainExceptionFilter', () => {
     const { status, body } = run(error);
     expect(status).toHaveBeenCalledWith(expected);
     expect(body).toMatchObject({ statusCode: expected, path: '/x' });
+  });
+
+  it('treats an unmapped domain error as a bad request', () => {
+    class UnmappedError extends DomainError {}
+
+    const { status, body } = run(new UnmappedError('unmapped'));
+
+    expect(status).toHaveBeenCalledWith(400);
+    expect(body.message).toBe('unmapped');
+  });
+
+  it('keeps a plain string response of HttpException', () => {
+    const { status, body } = run(new HttpException('plain failure', 403));
+
+    expect(status).toHaveBeenCalledWith(403);
+    expect(body.message).toBe('plain failure');
+  });
+
+  it('falls back to the exception message when the response has none', () => {
+    const { body } = run(new HttpException({ code: 'X' }, 409));
+
+    expect(body.message).toBe('Http Exception');
   });
 
   it('keeps the message list of HttpException', () => {

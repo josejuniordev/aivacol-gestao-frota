@@ -27,6 +27,21 @@ describe('ListVehiclesUseCase', () => {
     expect(result).toBe(page);
   });
 
+  it('omits the license plate filter when it is not provided', async () => {
+    vehicles.search.mockResolvedValue({
+      items: [],
+      total: 0,
+      page: 1,
+      limit: 20,
+    });
+
+    await useCase.execute(new ListVehiclesQuery(1, 20));
+
+    expect(vehicles.search).toHaveBeenCalledWith(
+      expect.objectContaining({ licensePlate: undefined }),
+    );
+  });
+
   it('omits an empty license plate filter', async () => {
     vehicles.search.mockResolvedValue({
       items: [],

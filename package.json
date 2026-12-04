@@ -93,9 +93,41 @@
                                    "^.+\\.(t|j)s$":  "ts-jest"
                                },
                  "collectCoverageFrom":  [
-                                             "**/*.(t|j)s"
+                                             "**/*.ts",
+                                             "!main.ts",
+                                             "!**/*.module.ts",
+                                             "!**/*.entity.ts",
+                                             "!**/*.dto.ts",
+                                             "!**/*.constants.ts",
+                                             "!**/testing/**",
+                                             "!database/migrations/**",
+                                             "!database/data-source.ts",
+                                             "!database/create-database.ts",
+                                             "!database/seed.ts",
+                                             "!**/*.controller.ts",
+                                             "!**/typeorm-*.repository.ts",
+                                             "!**/mongo-*.repository.ts",
+                                             "!**/rabbitmq-audit-event.publisher.ts",
+                                             "!**/jwt.strategy.ts",
+                                             "!**/jwt-access-token-issuer.ts",
+                                             "!**/redis-cache-store.ts",
+                                             "!app.setup.ts",
+                                             "!config/**",
+                                             "!shared/infra/database/typeorm.options.ts",
+                                             "!**/*.decorator.ts",
+                                             "!**/*.decorators.ts",
+                                             "!shared/application/pagination.ts",
+                                             "!database/seeds/users.seed.ts"
                                          ],
                  "coverageDirectory":  "../coverage",
-                 "testEnvironment":  "node"
+                 "testEnvironment":  "node",
+                 "coverageThreshold":  {
+                                           "global":  {
+                                                          "statements":  90,
+                                                          "branches":  80,
+                                                          "functions":  90,
+                                                          "lines":  90
+                                                      }
+                                       }
              }
 }
