@@ -22,9 +22,10 @@
                     "migration:run":  "typeorm migration:run -d dist/database/data-source.js",
                     "migration:revert":  "typeorm migration:revert -d dist/database/data-source.js",
                     "migration:generate":  "typeorm-ts-node-commonjs migration:generate -d src/database/data-source.ts",
-                    "db:setup":  "npm run db:create \u0026\u0026 npm run migration:run",
                     "infra:up":  "docker compose up -d --wait sqlserver redis",
-                    "infra:down":  "docker compose down"
+                    "infra:down":  "docker compose down",
+                    "seed":  "node dist/database/seed.js",
+                    "db:setup":  "npm run db:create \u0026\u0026 npm run migration:run \u0026\u0026 npm run seed"
                 },
     "dependencies":  {
                          "@nestjs/common":  "^10.0.0",
