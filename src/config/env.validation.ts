@@ -20,5 +20,9 @@ export const envValidationSchema = Joi.object({
   REDIS_PORT: Joi.number().port().default(6379),
   CACHE_VEHICLES_TTL: Joi.number().integer().min(1).default(60),
 
+  RABBITMQ_URL: Joi.string()
+    .uri({ scheme: ['amqp', 'amqps'] })
+    .default('amqp://guest:guest@localhost:5672'),
+
   SEED_USER_PASSWORD: Joi.string().min(8),
 });

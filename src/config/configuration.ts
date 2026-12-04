@@ -20,6 +20,9 @@ export interface AppConfig {
   cache: {
     vehiclesTtlSeconds: number;
   };
+  rabbitmq: {
+    url: string;
+  };
 }
 
 export const configuration = (): AppConfig => ({
@@ -44,5 +47,8 @@ export const configuration = (): AppConfig => ({
   },
   cache: {
     vehiclesTtlSeconds: Number(process.env.CACHE_VEHICLES_TTL ?? 60),
+  },
+  rabbitmq: {
+    url: process.env.RABBITMQ_URL ?? 'amqp://guest:guest@localhost:5672',
   },
 });
