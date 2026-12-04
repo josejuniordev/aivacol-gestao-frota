@@ -9,6 +9,10 @@ export interface AppConfig {
     name: string;
     trustServerCertificate: boolean;
   };
+  jwt: {
+    secret: string;
+    expiresIn: string;
+  };
 }
 
 export const configuration = (): AppConfig => ({
@@ -22,5 +26,9 @@ export const configuration = (): AppConfig => ({
     name: process.env.DB_NAME as string,
     trustServerCertificate:
       (process.env.DB_TRUST_SERVER_CERTIFICATE ?? 'true') === 'true',
+  },
+  jwt: {
+    secret: process.env.JWT_SECRET as string,
+    expiresIn: process.env.JWT_EXPIRES_IN ?? '1h',
   },
 });

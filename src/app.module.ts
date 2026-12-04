@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppConfig, configuration } from './config/configuration';
 import { envValidationSchema } from './config/env.validation';
+import { AuthModule } from './modules/auth/auth.module';
 import { HealthController } from './health/health.controller';
 import { buildTypeOrmOptions } from './shared/infra/database/typeorm.options';
 
@@ -18,6 +19,7 @@ import { buildTypeOrmOptions } from './shared/infra/database/typeorm.options';
       useFactory: (config: ConfigService<AppConfig, true>) =>
         buildTypeOrmOptions(config.get('database', { infer: true })),
     }),
+    AuthModule,
   ],
   controllers: [HealthController],
 })

@@ -12,4 +12,9 @@ export const envValidationSchema = Joi.object({
   DB_PASSWORD: Joi.string().required(),
   DB_NAME: Joi.string().required(),
   DB_TRUST_SERVER_CERTIFICATE: Joi.boolean().default(true),
+
+  JWT_SECRET: Joi.string().min(32).required(),
+  JWT_EXPIRES_IN: Joi.string().default('1h'),
+
+  SEED_USER_PASSWORD: Joi.string().min(8),
 });
