@@ -24,7 +24,7 @@ export async function loginAsDefaultUser(
   app: INestApplication,
 ): Promise<string> {
   const response = await request(app.getHttpServer())
-    .post('/auth/login')
+    .post('/v1/auth/login')
     .send({
       nickname: 'aivacol',
       password: process.env.SEED_USER_PASSWORD,

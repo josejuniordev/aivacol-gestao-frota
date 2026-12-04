@@ -39,7 +39,7 @@ describe('Audit persistence (e2e)', () => {
     const token = await loginAsDefaultUser(app);
 
     await request(app.getHttpServer())
-      .get('/brands')
+      .get('/v1/brands')
       .query({ name: marker })
       .set('Authorization', `Bearer ${token}`)
       .expect(200);
@@ -47,7 +47,7 @@ describe('Audit persistence (e2e)', () => {
     const [log] = await waitForLogs({ 'query.name': marker });
     expect(log).toMatchObject({
       method: 'GET',
-      path: '/brands',
+      path: '/v1/brands',
       statusCode: 200,
       user: { nickname: 'aivacol' },
     });
@@ -57,7 +57,7 @@ describe('Audit persistence (e2e)', () => {
 
   it('stores rejected interactions too', async () => {
     await request(app.getHttpServer())
-      .get('/brands')
+      .get('/v1/brands')
       .query({ name: marker })
       .expect(401);
 

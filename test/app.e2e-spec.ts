@@ -19,4 +19,10 @@ describe('Health (e2e)', () => {
       .expect(200)
       .expect({ status: 'ok' });
   });
+
+  it('serves the business routes only under the version prefix', async () => {
+    await request(app.getHttpServer()).get('/brands').expect(404);
+    await request(app.getHttpServer()).get('/v1/brands').expect(401);
+    await request(app.getHttpServer()).get('/v2/brands').expect(404);
+  });
 });

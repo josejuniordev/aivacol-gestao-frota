@@ -21,7 +21,7 @@ describe('Auth (e2e)', () => {
 
   it('describes the token with type and lifetime in seconds', async () => {
     const response = await request(app.getHttpServer())
-      .post('/auth/login')
+      .post('/v1/auth/login')
       .send({
         nickname: 'aivacol',
         password: process.env.SEED_USER_PASSWORD,
@@ -36,25 +36,25 @@ describe('Auth (e2e)', () => {
 
   it('rejects invalid credentials', () => {
     return request(app.getHttpServer())
-      .post('/auth/login')
+      .post('/v1/auth/login')
       .send({ nickname: 'aivacol', password: 'wrong' })
       .expect(401);
   });
 
   it('rejects a malformed login body', () => {
     return request(app.getHttpServer())
-      .post('/auth/login')
+      .post('/v1/auth/login')
       .send({ nickname: 'aivacol' })
       .expect(400);
   });
 
   it('blocks protected routes without a token', () => {
-    return request(app.getHttpServer()).get('/auth/me').expect(401);
+    return request(app.getHttpServer()).get('/v1/auth/me').expect(401);
   });
 
   it('blocks protected routes with an invalid token', () => {
     return request(app.getHttpServer())
-      .get('/auth/me')
+      .get('/v1/auth/me')
       .set('Authorization', 'Bearer invalid.token.value')
       .expect(401);
   });
@@ -63,7 +63,7 @@ describe('Auth (e2e)', () => {
     const token = await loginAsDefaultUser(app);
 
     const response = await request(app.getHttpServer())
-      .get('/auth/me')
+      .get('/v1/auth/me')
       .set('Authorization', `Bearer ${token}`)
       .expect(200);
 

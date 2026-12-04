@@ -2,7 +2,7 @@
 
 ### Login
 # @name login
-POST {{baseUrl}}/auth/login
+POST {{baseUrl}}/v1/auth/login
 Content-Type: application/json
 
 {
@@ -14,11 +14,11 @@ Content-Type: application/json
 @token = {{login.response.body.accessToken}}
 
 ### Usuário autenticado
-GET {{baseUrl}}/auth/me
+GET {{baseUrl}}/v1/auth/me
 Authorization: Bearer {{token}}
 
 ### Criar brand
-POST {{baseUrl}}/brands
+POST {{baseUrl}}/v1/brands
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
@@ -27,11 +27,11 @@ Content-Type: application/json
 }
 
 ### Listar brands
-GET {{baseUrl}}/brands?page=1&limit=10&name=chev
+GET {{baseUrl}}/v1/brands?page=1&limit=10&name=chev
 Authorization: Bearer {{token}}
 
 ### Atualizar brand
-PUT {{baseUrl}}/brands/1
+PUT {{baseUrl}}/v1/brands/1
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
@@ -40,7 +40,7 @@ Content-Type: application/json
 }
 
 ### Criar model
-POST {{baseUrl}}/models
+POST {{baseUrl}}/v1/models
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
@@ -50,11 +50,11 @@ Content-Type: application/json
 }
 
 ### Listar models de uma brand
-GET {{baseUrl}}/models?brandId=1
+GET {{baseUrl}}/v1/models?brandId=1
 Authorization: Bearer {{token}}
 
 ### Registrar veículo
-POST {{baseUrl}}/vehicles
+POST {{baseUrl}}/v1/vehicles
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
@@ -67,15 +67,15 @@ Content-Type: application/json
 }
 
 ### Listar veículos com filtros
-GET {{baseUrl}}/vehicles?page=1&limit=10&brandId=1&year=2015
+GET {{baseUrl}}/v1/vehicles?page=1&limit=10&brandId=1&year=2015
 Authorization: Bearer {{token}}
 
 ### Consultar veículo
-GET {{baseUrl}}/vehicles/1
+GET {{baseUrl}}/v1/vehicles/1
 Authorization: Bearer {{token}}
 
 ### Atualizar veículo
-PUT {{baseUrl}}/vehicles/1
+PUT {{baseUrl}}/v1/vehicles/1
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
@@ -88,7 +88,7 @@ Content-Type: application/json
 }
 
 ### Remover veículo
-DELETE {{baseUrl}}/vehicles/1
+DELETE {{baseUrl}}/v1/vehicles/1
 Authorization: Bearer {{token}}
 
 ### Health check (público)

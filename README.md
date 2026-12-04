@@ -144,6 +144,8 @@ Exemplo: o model `Tracker` pertence à brand `Chevrolet`.
 
 Autenticação: `Authorization: Bearer <token>`.
 
+A API usa versionamento na URL. As rotas de negócio ficam sob `/v1` (por exemplo, `/v1/vehicles`) e as chamadas sem prefixo retornam 404. Uma futura versão incompatível entra como `/v2` sem quebrar os clientes atuais. O `/health` e a documentação em `/docs` não têm versão. As rotas abaixo estão listadas sem o prefixo.
+
 | Método | Rota | Descrição |
 |---|---|---|
 | POST | `/auth/login` | Retorna `{ accessToken, tokenType: "Bearer", expiresIn }`, com `expiresIn` em segundos |

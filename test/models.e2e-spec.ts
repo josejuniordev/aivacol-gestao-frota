@@ -17,7 +17,7 @@ describe('Models (e2e)', () => {
     req.set('Authorization', `Bearer ${token}`);
 
   const createBrand = async (name: string): Promise<number> => {
-    const response = await authorized(api().post('/brands'))
+    const response = await authorized(api().post('/v1/brands'))
       .send({ name })
       .expect(201);
     return response.body.id;
@@ -32,19 +32,19 @@ describe('Models (e2e)', () => {
 
   afterAll(async () => {
     if (modelId) {
-      await authorized(api().delete(`/models/${modelId}`));
+      await authorized(api().delete(`/v1/models/${modelId}`));
     }
-    await authorized(api().delete(`/brands/${brandId}`));
-    await authorized(api().delete(`/brands/${otherBrandId}`));
+    await authorized(api().delete(`/v1/brands/${brandId}`));
+    await authorized(api().delete(`/v1/brands/${otherBrandId}`));
     await app.close();
   });
 
   it('requires authentication', () => {
-    return api().get('/models').expect(401);
+    return api().get('/v1/models').expect(401);
   });
 
   it('creates a model linked to its brand', async () => {
-    const response = await authorized(api().post('/models'))
+    const response = await authorized(api().post('/v1/models'))
       .send({ name: modelName, brandId })
       .expect(201);
 
@@ -58,38 +58,38 @@ describe('Models (e2e)', () => {
   });
 
   it('rejects a model for a brand that does not exist with 422', () => {
-    return authorized(api().post('/models'))
+    return authorized(api().post('/v1/models'))
       .send({ name: 'Orphan', brandId: 2147483647 })
       .expect(422);
   });
 
   it('rejects a duplicated name in the same brand with 409', () => {
-    return authorized(api().post('/models'))
+    return authorized(api().post('/v1/models'))
       .send({ name: modelName, brandId })
       .expect(409);
   });
 
   it('rejects an invalid payload with 400', () => {
-    return authorized(api().post('/models'))
+    return authorized(api().post('/v1/models'))
       .send({ name: modelName })
       .expect(400);
   });
 
   it('gets a model by id', async () => {
-    const response = await authorized(api().get(`/models/${modelId}`)).expect(
-      200,
-    );
+    const response = await authorized(
+      api().get(`/v1/models/${modelId}`),
+    ).expect(200);
 
     expect(response.body.name).toBe(modelName);
   });
 
   it('returns 404 for an unknown model', () => {
-    return authorized(api().get('/models/2147483647')).expect(404);
+    return authorized(api().get('/v1/models/2147483647')).expect(404);
   });
 
   it('lists models filtering by brand and name', async () => {
     const response = await authorized(
-      api().get('/models').query({ brandId, name: uniqueSuffix }),
+      api().get('/v1/models').query({ brandId, name: uniqueSuffix }),
     ).expect(200);
 
     expect(response.body.total).toBe(1);
@@ -97,7 +97,7 @@ describe('Models (e2e)', () => {
   });
 
   it('moves a model to another brand on update', async () => {
-    const response = await authorized(api().put(`/models/${modelId}`))
+    const response = await authorized(api().put(`/v1/models/${modelId}`))
       .send({ name: modelName, brandId: otherBrandId })
       .expect(200);
 
@@ -105,12 +105,12 @@ describe('Models (e2e)', () => {
   });
 
   it('blocks removing a brand that has models with 409', async () => {
-    await authorized(api().delete(`/brands/${otherBrandId}`)).expect(409);
+    await authorized(api().delete(`/v1/brands/${otherBrandId}`)).expect(409);
   });
 
   it('deletes a model', async () => {
-    await authorized(api().delete(`/models/${modelId}`)).expect(204);
-    await authorized(api().get(`/models/${modelId}`)).expect(404);
+    await authorized(api().delete(`/v1/models/${modelId}`)).expect(204);
+    await authorized(api().get(`/v1/models/${modelId}`)).expect(404);
     modelId = 0;
   });
 });

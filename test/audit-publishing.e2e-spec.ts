@@ -61,7 +61,7 @@ describe('Audit publishing (e2e)', () => {
 
   it('publishes an audit event for every request without leaking passwords', async () => {
     await request(app.getHttpServer())
-      .post('/auth/login')
+      .post('/v1/auth/login')
       .send({ nickname, password: 'wrong-password' })
       .expect(401);
     await waitFor(() =>
@@ -72,7 +72,7 @@ describe('Audit publishing (e2e)', () => {
     expect(event).toMatchObject({
       method: 'POST',
       statusCode: 401,
-      path: '/auth/login',
+      path: '/v1/auth/login',
       body: { nickname, password: '[REDACTED]' },
     });
     expect(event?.durationMs).toBeGreaterThanOrEqual(0);
