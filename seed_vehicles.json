@@ -1,0 +1,162 @@
+[
+  {
+    "licensePlate": "MBF6B24",
+    "chassis": "9BBC13AZ5RJCDEDL0",
+    "renavam": "10072762885",
+    "year": 2015,
+    "brand": "Chevrolet",
+    "model": "Tracker"
+  },
+  {
+    "licensePlate": "MTL6888",
+    "chassis": "9BC9Y46Z13UXDPNEW",
+    "renavam": "10189568000",
+    "year": 2016,
+    "brand": "Chevrolet",
+    "model": "Onix"
+  },
+  {
+    "licensePlate": "SAX6C04",
+    "chassis": "9BKJTRX2SC6V4V0ZL",
+    "renavam": "15135800321",
+    "year": 2017,
+    "brand": "Chevrolet",
+    "model": "S10"
+  },
+  {
+    "licensePlate": "JBJ4466",
+    "chassis": "9BWBT1CCJUXEYF4D5",
+    "renavam": "14501160965",
+    "year": 2018,
+    "brand": "Fiat",
+    "model": "Argo"
+  },
+  {
+    "licensePlate": "BEZ6E26",
+    "chassis": "9BD9S5UXB8ESKPZZG",
+    "renavam": "17236208645",
+    "year": 2019,
+    "brand": "Fiat",
+    "model": "Toro"
+  },
+  {
+    "licensePlate": "TTE4628",
+    "chassis": "9BMWD2G5R0XN5K7EP",
+    "renavam": "12006659849",
+    "year": 2020,
+    "brand": "Fiat",
+    "model": "Mobi"
+  },
+  {
+    "licensePlate": "CWM2F26",
+    "chassis": "9BS66RHHFBYC7BJ0K",
+    "renavam": "17526623360",
+    "year": 2021,
+    "brand": "Volkswagen",
+    "model": "Polo"
+  },
+  {
+    "licensePlate": "BAR6280",
+    "chassis": "9BMDTKBC9PDWAYWXS",
+    "renavam": "18002347523",
+    "year": 2022,
+    "brand": "Volkswagen",
+    "model": "T-Cross"
+  },
+  {
+    "licensePlate": "WKP0Y28",
+    "chassis": "9BJ3RL0UP38K5SDBU",
+    "renavam": "18617915442",
+    "year": 2023,
+    "brand": "Volkswagen",
+    "model": "Nivus"
+  },
+  {
+    "licensePlate": "KAC4800",
+    "chassis": "9BFHRDAYY86UCNGD8",
+    "renavam": "15297630723",
+    "year": 2024,
+    "brand": "Toyota",
+    "model": "Corolla"
+  },
+  {
+    "licensePlate": "HZE2D08",
+    "chassis": "9BV73WSN3T0JLSMZ9",
+    "renavam": "12887926405",
+    "year": 2025,
+    "brand": "Toyota",
+    "model": "Hilux"
+  },
+  {
+    "licensePlate": "UCJ4262",
+    "chassis": "9BP7DHKELJEN0EADE",
+    "renavam": "16719234561",
+    "year": 2015,
+    "brand": "Hyundai",
+    "model": "HB20"
+  },
+  {
+    "licensePlate": "ULB0S84",
+    "chassis": "9BK45M7PFE4W7LCG4",
+    "renavam": "14588005126",
+    "year": 2016,
+    "brand": "Hyundai",
+    "model": "Creta"
+  },
+  {
+    "licensePlate": "TNT0046",
+    "chassis": "9BPWDUC2VP3K6LV9R",
+    "renavam": "18498045440",
+    "year": 2017,
+    "brand": "Honda",
+    "model": "Civic"
+  },
+  {
+    "licensePlate": "JWM2G46",
+    "chassis": "9BEP9P2BCHPM5STS4",
+    "renavam": "15391173764",
+    "year": 2018,
+    "brand": "Honda",
+    "model": "HR-V"
+  },
+  {
+    "licensePlate": "VDE8426",
+    "chassis": "9BAEL4JYFYA3U2WGJ",
+    "renavam": "14883724804",
+    "year": 2019,
+    "brand": "Renault",
+    "model": "Kwid"
+  },
+  {
+    "licensePlate": "SGK0E00",
+    "chassis": "9BGC47CDN14PXZEHB",
+    "renavam": "11036319363",
+    "year": 2020,
+    "brand": "Renault",
+    "model": "Duster"
+  },
+  {
+    "licensePlate": "PYN0080",
+    "chassis": "9BDHJT07CNPCWA4SU",
+    "renavam": "18568629763",
+    "year": 2021,
+    "brand": "Jeep",
+    "model": "Compass"
+  },
+  {
+    "licensePlate": "EFC4G82",
+    "chassis": "9BT0H40W5M5KGKVNX",
+    "renavam": "17293312006",
+    "year": 2022,
+    "brand": "Jeep",
+    "model": "Renegade"
+  },
+  {
+    "licensePlate": "XER4442",
+    "chassis": "9BLVWJK9G7NKS8LF1",
+    "renavam": "15927764480",
+    "year": 2023,
+    "brand": "Nissan",
+    "model": "Kicks"
+  }
+]

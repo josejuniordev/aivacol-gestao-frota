@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import dataSource from './data-source';
 import { seedDefaultUser } from './seeds/users.seed';
+import { seedVehicles } from './seeds/vehicles.seed';
 
 async function runSeeds(): Promise<void> {
   const defaultUserPassword = process.env.SEED_USER_PASSWORD;
@@ -11,7 +12,8 @@ async function runSeeds(): Promise<void> {
   await dataSource.initialize();
   try {
     await seedDefaultUser(dataSource, defaultUserPassword);
-    console.log('Seed completed.');
+    const insertedVehicles = await seedVehicles(dataSource);
+    console.log(`Seed completed. Vehicles inserted: ${insertedVehicles}.`);
   } finally {
     await dataSource.destroy();
   }
