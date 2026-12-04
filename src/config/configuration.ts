@@ -13,6 +13,13 @@ export interface AppConfig {
     secret: string;
     expiresIn: string;
   };
+  redis: {
+    host: string;
+    port: number;
+  };
+  cache: {
+    vehiclesTtlSeconds: number;
+  };
 }
 
 export const configuration = (): AppConfig => ({
@@ -30,5 +37,12 @@ export const configuration = (): AppConfig => ({
   jwt: {
     secret: process.env.JWT_SECRET as string,
     expiresIn: process.env.JWT_EXPIRES_IN ?? '1h',
+  },
+  redis: {
+    host: process.env.REDIS_HOST ?? 'localhost',
+    port: Number(process.env.REDIS_PORT ?? 6379),
+  },
+  cache: {
+    vehiclesTtlSeconds: Number(process.env.CACHE_VEHICLES_TTL ?? 60),
   },
 });
