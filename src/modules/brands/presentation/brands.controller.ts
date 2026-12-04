@@ -12,6 +12,7 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Page } from '../../../shared/application/pagination';
+import { InvalidatesCache } from '../../../shared/infra/cache/cache.decorators';
 import { AuthenticatedUser } from '../../auth/presentation/authenticated-user';
 import { CurrentUser } from '../../auth/presentation/current-user.decorator';
 import { CreateBrandCommand } from '../application/commands/create-brand.command';
@@ -52,6 +53,7 @@ export class BrandsController {
   }
 
   @Put(':id')
+  @InvalidatesCache('vehicles')
   update(
     @Param('id', ParseIntPipe) id: number,
     @Body() dto: UpdateBrandDto,

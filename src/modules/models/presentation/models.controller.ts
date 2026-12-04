@@ -12,6 +12,7 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Page } from '../../../shared/application/pagination';
+import { InvalidatesCache } from '../../../shared/infra/cache/cache.decorators';
 import { AuthenticatedUser } from '../../auth/presentation/authenticated-user';
 import { CurrentUser } from '../../auth/presentation/current-user.decorator';
 import { CreateModelCommand } from '../application/commands/create-model.command';
@@ -51,6 +52,7 @@ export class ModelsController {
   }
 
   @Put(':id')
+  @InvalidatesCache('vehicles')
   update(
     @Param('id', ParseIntPipe) id: number,
     @Body() dto: ModelPayloadDto,

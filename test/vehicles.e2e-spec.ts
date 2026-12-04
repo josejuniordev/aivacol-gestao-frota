@@ -1,5 +1,6 @@
 import { INestApplication } from '@nestjs/common';
 import * as request from 'supertest';
+import { DataSource } from 'typeorm';
 import { createE2eApplication, loginAsDefaultUser } from './support/e2e-app';
 import { randomVehiclePayload } from './support/vehicle-fixtures';
 
@@ -134,6 +135,59 @@ describe('Vehicles (e2e)', () => {
       .expect(200);
 
     expect(response.body).toMatchObject({ year: 2023, modelId: otherModelId });
+  });
+
+  describe('cache', () => {
+    const readYear = async (): Promise<number> => {
+      const response = await authorized(
+        api().get(`/vehicles/${vehicleId}`),
+      ).expect(200);
+      return response.body.year;
+    };
+    const changeYearDirectlyInDatabase = (year: number) =>
+      app
+        .get(DataSource)
+        .query('UPDATE vehicles SET year = @0 WHERE id = @1', [
+          year,
+          vehicleId,
+        ]);
+
+    it('serves repeated reads from the cache', async () => {
+      const cachedYear = await readYear();
+      await changeYearDirectlyInDatabase(cachedYear + 1);
+
+      await expect(readYear()).resolves.toBe(cachedYear);
+    });
+
+    it('invalidates the cache when the vehicle is updated', async () => {
+      const response = await authorized(api().put(`/vehicles/${vehicleId}`))
+        .send({ ...payload, year: 2021, modelId: otherModelId })
+        .expect(200);
+
+      expect(response.body.year).toBe(2021);
+      await expect(readYear()).resolves.toBe(2021);
+    });
+
+    it('invalidates the cached list when a vehicle is created and removed', async () => {
+      const listTotal = async (): Promise<number> => {
+        const response = await authorized(
+          api().get('/vehicles').query({ modelId: otherModelId }),
+        ).expect(200);
+        return response.body.total;
+      };
+      const before = await listTotal();
+      await listTotal();
+
+      const created = await authorized(api().post('/vehicles'))
+        .send(randomVehiclePayload(otherModelId))
+        .expect(201);
+      await expect(listTotal()).resolves.toBe(before + 1);
+
+      await authorized(api().delete(`/vehicles/${created.body.id}`)).expect(
+        204,
+      );
+      await expect(listTotal()).resolves.toBe(before);
+    });
   });
 
   it('returns 404 when updating an unknown vehicle', () => {

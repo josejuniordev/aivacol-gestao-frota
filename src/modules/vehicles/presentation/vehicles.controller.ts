@@ -12,6 +12,10 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Page } from '../../../shared/application/pagination';
+import {
+  Cached,
+  InvalidatesCache,
+} from '../../../shared/infra/cache/cache.decorators';
 import { AuthenticatedUser } from '../../auth/presentation/authenticated-user';
 import { CurrentUser } from '../../auth/presentation/current-user.decorator';
 import { CreateVehicleCommand } from '../application/commands/create-vehicle.command';
@@ -28,6 +32,11 @@ import { Vehicle } from '../domain/vehicle';
 import { ListVehiclesQueryDto } from './list-vehicles-query.dto';
 import { VehiclePayloadDto } from './vehicle-payload.dto';
 
+const VEHICLES_CACHE = {
+  namespace: 'vehicles',
+  ttlConfigKey: 'cache.vehiclesTtlSeconds',
+};
+
 @ApiTags('vehicles')
 @ApiBearerAuth()
 @Controller('vehicles')
@@ -41,6 +50,7 @@ export class VehiclesController {
   ) {}
 
   @Post()
+  @InvalidatesCache('vehicles')
   create(
     @Body() dto: VehiclePayloadDto,
     @CurrentUser() user: AuthenticatedUser,
@@ -58,6 +68,7 @@ export class VehiclesController {
   }
 
   @Put(':id')
+  @InvalidatesCache('vehicles')
   update(
     @Param('id', ParseIntPipe) id: number,
     @Body() dto: VehiclePayloadDto,
@@ -75,17 +86,20 @@ export class VehiclesController {
   }
 
   @Delete(':id')
+  @InvalidatesCache('vehicles')
   @HttpCode(204)
   remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
     return this.deleteVehicle.execute(new DeleteVehicleCommand(id));
   }
 
   @Get(':id')
+  @Cached(VEHICLES_CACHE)
   findOne(@Param('id', ParseIntPipe) id: number): Promise<Vehicle> {
     return this.getVehicleById.execute(new GetVehicleByIdQuery(id));
   }
 
   @Get()
+  @Cached(VEHICLES_CACHE)
   findAll(@Query() dto: ListVehiclesQueryDto): Promise<Page<Vehicle>> {
     return this.listVehicles.execute(
       new ListVehiclesQuery(
