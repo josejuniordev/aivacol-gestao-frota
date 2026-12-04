@@ -12,6 +12,18 @@ import { ModelEntity } from './model.entity';
 
 const WITH_BRAND = { brand: true };
 
+export function toModel(entity: ModelEntity): Model {
+  return {
+    id: entity.id,
+    name: entity.name,
+    brandId: entity.brandId,
+    brand: { id: entity.brand.id, name: entity.brand.name },
+    createdAt: entity.createdAt,
+    updatedAt: entity.updatedAt,
+    createdBy: entity.createdBy,
+  };
+}
+
 @Injectable()
 export class TypeOrmModelRepository implements ModelRepository {
   constructor(
@@ -19,15 +31,23 @@ export class TypeOrmModelRepository implements ModelRepository {
     private readonly repository: Repository<ModelEntity>,
   ) {}
 
-  findById(id: number): Promise<Model | null> {
-    return this.repository.findOne({ where: { id }, relations: WITH_BRAND });
+  async findById(id: number): Promise<Model | null> {
+    const entity = await this.repository.findOne({
+      where: { id },
+      relations: WITH_BRAND,
+    });
+    return entity && toModel(entity);
   }
 
-  findByNameAndBrand(name: string, brandId: number): Promise<Model | null> {
-    return this.repository.findOne({
+  async findByNameAndBrand(
+    name: string,
+    brandId: number,
+  ): Promise<Model | null> {
+    const entity = await this.repository.findOne({
       where: { name, brandId },
       relations: WITH_BRAND,
     });
+    return entity && toModel(entity);
   }
 
   async search(criteria: ModelSearchCriteria): Promise<Page<Model>> {
@@ -41,30 +61,29 @@ export class TypeOrmModelRepository implements ModelRepository {
       where.brandId = criteria.brandId;
     }
 
-    const [items, total] = await this.repository.findAndCount({
+    const [entities, total] = await this.repository.findAndCount({
       where,
       relations: WITH_BRAND,
       order: { name: 'ASC', id: 'ASC' },
       skip: (criteria.page - 1) * criteria.limit,
       take: criteria.limit,
     });
-    return { items, total, page: criteria.page, limit: criteria.limit };
+    return {
+      items: entities.map(toModel),
+      total,
+      page: criteria.page,
+      limit: criteria.limit,
+    };
   }
 
   async create(data: ModelData & { createdBy: string }): Promise<Model> {
     const saved = await this.repository.save(this.repository.create(data));
-    return this.repository.findOneOrFail({
-      where: { id: saved.id },
-      relations: WITH_BRAND,
-    });
+    return this.loadExisting(saved.id);
   }
 
   async update(id: number, data: ModelData): Promise<Model> {
     await this.repository.update({ id }, data);
-    return this.repository.findOneOrFail({
-      where: { id },
-      relations: WITH_BRAND,
-    });
+    return this.loadExisting(id);
   }
 
   async hasVehicles(id: number): Promise<boolean> {
@@ -79,5 +98,13 @@ export class TypeOrmModelRepository implements ModelRepository {
 
   async remove(id: number): Promise<void> {
     await this.repository.delete({ id });
+  }
+
+  private async loadExisting(id: number): Promise<Model> {
+    const entity = await this.repository.findOneOrFail({
+      where: { id },
+      relations: WITH_BRAND,
+    });
+    return toModel(entity);
   }
 }

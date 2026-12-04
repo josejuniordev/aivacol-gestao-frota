@@ -12,6 +12,25 @@ import { VehicleEntity } from './vehicle.entity';
 
 const WITH_MODEL_AND_BRAND = { model: { brand: true } };
 
+function toVehicle(entity: VehicleEntity): Vehicle {
+  return {
+    id: entity.id,
+    licensePlate: entity.licensePlate,
+    chassis: entity.chassis,
+    renavam: entity.renavam,
+    year: entity.year,
+    modelId: entity.modelId,
+    model: {
+      id: entity.model.id,
+      name: entity.model.name,
+      brand: { id: entity.model.brand.id, name: entity.model.brand.name },
+    },
+    createdAt: entity.createdAt,
+    updatedAt: entity.updatedAt,
+    createdBy: entity.createdBy,
+  };
+}
+
 @Injectable()
 export class TypeOrmVehicleRepository implements VehicleRepository {
   constructor(
@@ -52,42 +71,50 @@ export class TypeOrmVehicleRepository implements VehicleRepository {
       where.model = { brandId: criteria.brandId };
     }
 
-    const [items, total] = await this.repository.findAndCount({
+    const [entities, total] = await this.repository.findAndCount({
       where,
       relations: WITH_MODEL_AND_BRAND,
       order: { licensePlate: 'ASC', id: 'ASC' },
       skip: (criteria.page - 1) * criteria.limit,
       take: criteria.limit,
     });
-    return { items, total, page: criteria.page, limit: criteria.limit };
+    return {
+      items: entities.map(toVehicle),
+      total,
+      page: criteria.page,
+      limit: criteria.limit,
+    };
   }
 
   async create(data: VehicleData & { createdBy: string }): Promise<Vehicle> {
     const saved = await this.repository.save(this.repository.create(data));
-    return this.repository.findOneOrFail({
-      where: { id: saved.id },
-      relations: WITH_MODEL_AND_BRAND,
-    });
+    return this.loadExisting(saved.id);
   }
 
   async update(id: number, data: VehicleData): Promise<Vehicle> {
     await this.repository.update({ id }, data);
-    return this.repository.findOneOrFail({
-      where: { id },
-      relations: WITH_MODEL_AND_BRAND,
-    });
+    return this.loadExisting(id);
   }
 
   async remove(id: number): Promise<void> {
     await this.repository.delete({ id });
   }
 
-  private findOneWhere(
+  private async findOneWhere(
     where: FindOptionsWhere<VehicleEntity>,
   ): Promise<Vehicle | null> {
-    return this.repository.findOne({
+    const entity = await this.repository.findOne({
       where,
       relations: WITH_MODEL_AND_BRAND,
     });
+    return entity && toVehicle(entity);
+  }
+
+  private async loadExisting(id: number): Promise<Vehicle> {
+    const entity = await this.repository.findOneOrFail({
+      where: { id },
+      relations: WITH_MODEL_AND_BRAND,
+    });
+    return toVehicle(entity);
   }
 }
