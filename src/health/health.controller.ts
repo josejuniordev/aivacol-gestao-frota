@@ -1,8 +1,8 @@
 import { Controller, Get } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiExcludeController } from '@nestjs/swagger';
 import { Public } from '../modules/auth/presentation/public.decorator';
 
-@ApiTags('health')
+@ApiExcludeController()
 @Controller('health')
 export class HealthController {
   @Public()
