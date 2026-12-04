@@ -156,7 +156,7 @@ Autenticação: `Authorization: Bearer <token>`.
 | GET, PUT, DELETE | `/vehicles/:id` | Consulta, atualiza, remove |
 | GET | `/health` | Verificação de saúde (público) |
 
-As listagens retornam `{ items, total, page, limit }`, com `limit` máximo de 100. Remoções retornam 204. A documentação interativa está em `/docs`. Há exemplos prontos em [`requests.http`](requests.http).
+As listagens retornam `{ items, total, page, limit }`, com `limit` máximo de 100. Remoções retornam 204. A documentação interativa está em `/docs`. Há exemplos prontos em [`requests.http`](requests.http) (VS Code e JetBrains) e uma collection do Postman em [`postman/fleet-management.postman_collection.json`](postman/fleet-management.postman_collection.json). Na collection, o `Auth / Login` guarda o token na variável `token` e todas as outras requisições o usam automaticamente. A pasta `Limpeza` remove os dados criados pelo fluxo.
 
 ## Cache (Redis)
 
