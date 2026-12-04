@@ -23,6 +23,6 @@ export class ModelEntity extends AuditableEntity implements Model {
   brandId: number;
 
   @ManyToOne(() => BrandEntity, { nullable: false, onDelete: 'NO ACTION' })
-  @JoinColumn({ name: 'brand_id' })
+  @JoinColumn({ name: 'brand_id', foreignKeyConstraintName: 'FK_models_brand' })
   brand: BrandEntity;
 }

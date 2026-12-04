@@ -1,5 +1,6 @@
 import {
   Column,
+  Index,
   Entity,
   JoinColumn,
   ManyToOne,
@@ -26,10 +27,14 @@ export class VehicleEntity extends AuditableEntity implements Vehicle {
   @Column({ type: 'int' })
   year: number;
 
+  @Index('IX_vehicles_model_id')
   @Column({ name: 'model_id', type: 'int' })
   modelId: number;
 
   @ManyToOne(() => ModelEntity, { nullable: false, onDelete: 'NO ACTION' })
-  @JoinColumn({ name: 'model_id' })
+  @JoinColumn({
+    name: 'model_id',
+    foreignKeyConstraintName: 'FK_vehicles_model',
+  })
   model: ModelEntity;
 }
