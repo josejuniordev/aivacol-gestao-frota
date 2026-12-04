@@ -1,31 +1,12 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { Test } from '@nestjs/testing';
+import { INestApplication } from '@nestjs/common';
 import * as request from 'supertest';
-import { DataSource } from 'typeorm';
-import { AppModule } from '../src/app.module';
-import { seedDefaultUser } from '../src/database/seeds/users.seed';
-import { DomainExceptionFilter } from '../src/shared/infra/http/domain-exception.filter';
+import { createE2eApplication, loginAsDefaultUser } from './support/e2e-app';
 
 describe('Auth (e2e)', () => {
-  let password: string;
   let app: INestApplication;
 
   beforeAll(async () => {
-    const moduleFixture = await Test.createTestingModule({
-      imports: [AppModule],
-    }).compile();
-    password = process.env.SEED_USER_PASSWORD as string;
-    app = moduleFixture.createNestApplication();
-    app.useGlobalFilters(new DomainExceptionFilter());
-    app.useGlobalPipes(
-      new ValidationPipe({
-        whitelist: true,
-        forbidNonWhitelisted: true,
-        transform: true,
-      }),
-    );
-    await app.init();
-    await seedDefaultUser(app.get(DataSource), password);
+    app = await createE2eApplication();
   });
 
   afterAll(async () => {
@@ -33,12 +14,9 @@ describe('Auth (e2e)', () => {
   });
 
   it('returns a token for valid credentials', async () => {
-    const response = await request(app.getHttpServer())
-      .post('/auth/login')
-      .send({ nickname: 'aivacol', password })
-      .expect(200);
+    const token = await loginAsDefaultUser(app);
 
-    expect(response.body.accessToken).toEqual(expect.any(String));
+    expect(token).toEqual(expect.any(String));
   });
 
   it('rejects invalid credentials', () => {
@@ -67,13 +45,11 @@ describe('Auth (e2e)', () => {
   });
 
   it('serves the authenticated user with a valid token', async () => {
-    const login = await request(app.getHttpServer())
-      .post('/auth/login')
-      .send({ nickname: 'aivacol', password });
+    const token = await loginAsDefaultUser(app);
 
     const response = await request(app.getHttpServer())
       .get('/auth/me')
-      .set('Authorization', `Bearer ${login.body.accessToken}`)
+      .set('Authorization', `Bearer ${token}`)
       .expect(200);
 
     expect(response.body).toMatchObject({ nickname: 'aivacol' });

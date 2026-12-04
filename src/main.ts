@@ -1,24 +1,16 @@
-import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
+import { configureApplication } from './app.setup';
 import { AppConfig } from './config/configuration';
-import { DomainExceptionFilter } from './shared/infra/http/domain-exception.filter';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
 
   app.use(helmet());
-  app.useGlobalFilters(new DomainExceptionFilter());
-  app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      forbidNonWhitelisted: true,
-      transform: true,
-    }),
-  );
+  configureApplication(app);
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Gestão de Frota - Aivacol')
