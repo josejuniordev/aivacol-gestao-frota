@@ -23,6 +23,10 @@ export interface AppConfig {
   rabbitmq: {
     url: string;
   };
+  mongo: {
+    uri: string;
+    databaseName: string;
+  };
 }
 
 export const configuration = (): AppConfig => ({
@@ -50,5 +54,11 @@ export const configuration = (): AppConfig => ({
   },
   rabbitmq: {
     url: process.env.RABBITMQ_URL ?? 'amqp://guest:guest@localhost:5672',
+  },
+  mongo: {
+    uri:
+      process.env.MONGO_URI ??
+      'mongodb://fleet:fleet-mongo-dev@localhost:27017/?authSource=admin',
+    databaseName: process.env.MONGO_DB_NAME ?? 'fleet_audit',
   },
 });

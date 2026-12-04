@@ -24,5 +24,12 @@ export const envValidationSchema = Joi.object({
     .uri({ scheme: ['amqp', 'amqps'] })
     .default('amqp://guest:guest@localhost:5672'),
 
+  MONGO_URI: Joi.string()
+    .uri({ scheme: ['mongodb', 'mongodb+srv'] })
+    .default(
+      'mongodb://fleet:fleet-mongo-dev@localhost:27017/?authSource=admin',
+    ),
+  MONGO_DB_NAME: Joi.string().default('fleet_audit'),
+
   SEED_USER_PASSWORD: Joi.string().min(8),
 });
