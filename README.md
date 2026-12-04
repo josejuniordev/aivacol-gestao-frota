@@ -78,7 +78,8 @@ Todas estão em [`.env.example`](.env.example) e são validadas na inicializaç�
 |---|---|
 | `PORT` | Porta da API |
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | SQL Server |
-| `JWT_SECRET`, `JWT_EXPIRES_IN` | Assinatura e validade do token |
+| `JWT_SECRET` | Chave de assinatura do token |
+| `JWT_EXPIRES_IN_SECONDS` | Validade do token, em segundos (padrão 3600) |
 | `REDIS_HOST`, `REDIS_PORT` | Redis |
 | `CACHE_VEHICLES_TTL` | Expiração do cache de veículos, em segundos |
 | `RABBITMQ_URL` | RabbitMQ |
@@ -145,7 +146,7 @@ Autenticação: `Authorization: Bearer <token>`.
 
 | Método | Rota | Descrição |
 |---|---|---|
-| POST | `/auth/login` | Retorna o token JWT |
+| POST | `/auth/login` | Retorna `{ accessToken, tokenType: "Bearer", expiresIn }`, com `expiresIn` em segundos |
 | GET | `/auth/me` | Usuário autenticado |
 | POST, GET | `/brands` | Cria, lista (`page`, `limit`, `name`) |
 | GET, PUT, DELETE | `/brands/:id` | Consulta, atualiza, remove |

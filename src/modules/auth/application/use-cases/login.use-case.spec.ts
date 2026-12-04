@@ -30,7 +30,8 @@ describe('LoginUseCase', () => {
     passwordHasher.matches.mockResolvedValue(true);
     tokenIssuer.issue.mockResolvedValue({
       accessToken: 'jwt',
-      expiresIn: '1h',
+      tokenType: 'Bearer',
+      expiresIn: 3600,
     });
 
     const result = await useCase.execute(new LoginCommand('aivacol', 'secret'));
@@ -43,7 +44,11 @@ describe('LoginUseCase', () => {
       userId: 7,
       nickname: 'aivacol',
     });
-    expect(result).toEqual({ accessToken: 'jwt', expiresIn: '1h' });
+    expect(result).toEqual({
+      accessToken: 'jwt',
+      tokenType: 'Bearer',
+      expiresIn: 3600,
+    });
   });
 
   it('rejects an unknown nickname', async () => {

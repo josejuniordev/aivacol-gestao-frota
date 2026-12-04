@@ -20,7 +20,7 @@ export class JwtAccessTokenIssuer implements AccessTokenIssuer {
       sub: subject.userId,
       nickname: subject.nickname,
     });
-    const { expiresIn } = this.config.get('jwt', { infer: true });
-    return { accessToken, expiresIn };
+    const { expiresInSeconds } = this.config.get('jwt', { infer: true });
+    return { accessToken, tokenType: 'Bearer', expiresIn: expiresInSeconds };
   }
 }

@@ -5,7 +5,8 @@ export interface AccessTokenSubject {
 
 export interface AccessToken {
   accessToken: string;
-  expiresIn: string;
+  tokenType: 'Bearer';
+  expiresIn: number;
 }
 
 export abstract class AccessTokenIssuer {

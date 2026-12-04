@@ -19,6 +19,21 @@ describe('Auth (e2e)', () => {
     expect(token).toEqual(expect.any(String));
   });
 
+  it('describes the token with type and lifetime in seconds', async () => {
+    const response = await request(app.getHttpServer())
+      .post('/auth/login')
+      .send({
+        nickname: 'aivacol',
+        password: process.env.SEED_USER_PASSWORD,
+      })
+      .expect(200);
+
+    expect(response.body).toMatchObject({
+      tokenType: 'Bearer',
+      expiresIn: 3600,
+    });
+  });
+
   it('rejects invalid credentials', () => {
     return request(app.getHttpServer())
       .post('/auth/login')

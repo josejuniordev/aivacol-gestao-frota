@@ -22,8 +22,8 @@ import { JwtAuthGuard } from './presentation/jwt-auth.guard';
     JwtModule.registerAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService<AppConfig, true>) => {
-        const { secret, expiresIn } = config.get('jwt', { infer: true });
-        return { secret, signOptions: { expiresIn } };
+        const { secret, expiresInSeconds } = config.get('jwt', { infer: true });
+        return { secret, signOptions: { expiresIn: expiresInSeconds } };
       },
     }),
   ],

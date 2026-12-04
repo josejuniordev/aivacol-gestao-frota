@@ -11,7 +11,7 @@ export interface AppConfig {
   };
   jwt: {
     secret: string;
-    expiresIn: string;
+    expiresInSeconds: number;
   };
   redis: {
     host: string;
@@ -43,7 +43,7 @@ export const configuration = (): AppConfig => ({
   },
   jwt: {
     secret: process.env.JWT_SECRET as string,
-    expiresIn: process.env.JWT_EXPIRES_IN ?? '1h',
+    expiresInSeconds: Number(process.env.JWT_EXPIRES_IN_SECONDS ?? 3600),
   },
   redis: {
     host: process.env.REDIS_HOST ?? 'localhost',
