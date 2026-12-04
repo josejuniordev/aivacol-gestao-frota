@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Like, Repository } from 'typeorm';
+import { Raw, Repository } from 'typeorm';
 import { Page } from '../../../shared/application/pagination';
 import { Brand } from '../domain/brand';
 import {
@@ -26,7 +26,13 @@ export class TypeOrmBrandRepository implements BrandRepository {
 
   async search(criteria: BrandSearchCriteria): Promise<Page<Brand>> {
     const [items, total] = await this.repository.findAndCount({
-      where: criteria.name ? { name: Like(`%${criteria.name}%`) } : {},
+      where: criteria.name
+        ? {
+            name: Raw((column) => `${column} LIKE :name`, {
+              name: `%${criteria.name}%`,
+            }),
+          }
+        : {},
       order: { name: 'ASC', id: 'ASC' },
       skip: (criteria.page - 1) * criteria.limit,
       take: criteria.limit,
