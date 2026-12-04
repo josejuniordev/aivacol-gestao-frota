@@ -1,8 +1,8 @@
 {
   "info": {
-    "name": "Gest?o de Frota - Aivacol",
+    "name": "Gestão de Frota - Aivacol",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Execute \"Auth / Login\" primeiro. O token ? guardado na vari?vel da collection e usado pelas demais requisi??es. Para percorrer o fluxo completo, use o Collection Runner."
+    "description": "Execute \"Auth / Login\" primeiro. O token é guardado na variável da collection e usado pelas demais requisições. Para percorrer o fluxo completo, use o Collection Runner."
   },
   "auth": {
     "type": "bearer",
@@ -98,7 +98,7 @@
           }
         },
         {
-          "name": "Usu?rio autenticado",
+          "name": "Usuário autenticado",
           "event": [
             {
               "listen": "test",
@@ -450,7 +450,7 @@
       "name": "Vehicles",
       "item": [
         {
-          "name": "Registrar ve?culo",
+          "name": "Registrar veículo",
           "event": [
             {
               "listen": "prerequest",
@@ -513,7 +513,7 @@
           }
         },
         {
-          "name": "Listar ve?culos",
+          "name": "Listar veículos",
           "event": [
             {
               "listen": "test",
@@ -554,7 +554,7 @@
           }
         },
         {
-          "name": "Consultar ve?culo",
+          "name": "Consultar veículo",
           "event": [
             {
               "listen": "test",
@@ -583,7 +583,7 @@
           }
         },
         {
-          "name": "Atualizar ve?culo",
+          "name": "Atualizar veículo",
           "event": [
             {
               "listen": "test",
@@ -631,7 +631,7 @@
       "name": "Limpeza",
       "item": [
         {
-          "name": "Remover ve?culo",
+          "name": "Remover veículo",
           "event": [
             {
               "listen": "test",
@@ -723,7 +723,7 @@
       "name": "Health",
       "item": [
         {
-          "name": "Health check (p?blico)",
+          "name": "Health check (público)",
           "event": [
             {
               "listen": "test",
