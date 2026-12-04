@@ -1,4 +1,21 @@
 services:
+  app:
+    build: .
+    container_name: fleet-app
+    env_file: .env
+    environment:
+      DB_HOST: sqlserver
+      DB_PORT: 1433
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    ports:
+      - '${PORT:-3000}:${PORT:-3000}'
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
     container_name: fleet-sqlserver

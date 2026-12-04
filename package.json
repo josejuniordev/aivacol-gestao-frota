@@ -25,7 +25,9 @@
                     "infra:up":  "docker compose up -d --wait sqlserver redis",
                     "infra:down":  "docker compose down",
                     "seed":  "node dist/database/seed.js",
-                    "db:setup":  "npm run db:create \u0026\u0026 npm run migration:run \u0026\u0026 npm run seed"
+                    "db:setup":  "npm run db:create \u0026\u0026 npm run migration:run \u0026\u0026 npm run seed",
+                    "docker:up":  "docker compose up -d --build --wait",
+                    "docker:down":  "docker compose down"
                 },
     "dependencies":  {
                          "@nestjs/common":  "^10.0.0",
