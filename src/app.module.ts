@@ -7,6 +7,8 @@ import { BrandsModule } from './modules/brands/brands.module';
 import { ModelsModule } from './modules/models/models.module';
 import { VehiclesModule } from './modules/vehicles/vehicles.module';
 import { CacheModule } from './shared/infra/cache/cache.module';
+import { AuditModule } from './modules/audit/audit.module';
+import { RabbitMqModule } from './shared/infra/messaging/rabbitmq.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { HealthController } from './health/health.controller';
 import { buildTypeOrmOptions } from './shared/infra/database/typeorm.options';
@@ -24,6 +26,8 @@ import { buildTypeOrmOptions } from './shared/infra/database/typeorm.options';
         buildTypeOrmOptions(config.get('database', { infer: true })),
     }),
     CacheModule,
+    RabbitMqModule,
+    AuditModule,
     AuthModule,
     BrandsModule,
     ModelsModule,
