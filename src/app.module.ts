@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppConfig, configuration } from './config/configuration';
 import { envValidationSchema } from './config/env.validation';
 import { BrandsModule } from './modules/brands/brands.module';
+import { ModelsModule } from './modules/models/models.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { HealthController } from './health/health.controller';
 import { buildTypeOrmOptions } from './shared/infra/database/typeorm.options';
@@ -22,6 +23,7 @@ import { buildTypeOrmOptions } from './shared/infra/database/typeorm.options';
     }),
     AuthModule,
     BrandsModule,
+    ModelsModule,
   ],
   controllers: [HealthController],
 })

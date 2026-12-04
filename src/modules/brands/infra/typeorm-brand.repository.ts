@@ -43,6 +43,16 @@ export class TypeOrmBrandRepository implements BrandRepository {
     return this.repository.findOneByOrFail({ id });
   }
 
+  async hasModels(id: number): Promise<boolean> {
+    const row = await this.repository.manager
+      .createQueryBuilder()
+      .select('1', 'found')
+      .from('models', 'model')
+      .where('model.brand_id = :id', { id })
+      .getRawOne();
+    return Boolean(row);
+  }
+
   async remove(id: number): Promise<void> {
     await this.repository.delete({ id });
   }

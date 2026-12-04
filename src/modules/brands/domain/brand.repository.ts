@@ -11,5 +11,6 @@ export abstract class BrandRepository {
   abstract search(criteria: BrandSearchCriteria): Promise<Page<Brand>>;
   abstract create(data: { name: string; createdBy: string }): Promise<Brand>;
   abstract update(id: number, data: { name: string }): Promise<Brand>;
+  abstract hasModels(id: number): Promise<boolean>;
   abstract remove(id: number): Promise<void>;
 }

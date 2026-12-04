@@ -1,4 +1,4 @@
-import { NotFoundError } from '../../../../shared/domain/errors';
+import { ConflictError, NotFoundError } from '../../../../shared/domain/errors';
 import {
   buildBrand,
   createBrandRepositoryMock,
@@ -14,6 +14,7 @@ describe('DeleteBrandUseCase', () => {
 
   it('removes an existing brand', async () => {
     brands.findById.mockResolvedValue(buildBrand());
+    brands.hasModels.mockResolvedValue(false);
 
     await useCase.execute(new DeleteBrandCommand(1));
 
@@ -26,6 +27,16 @@ describe('DeleteBrandUseCase', () => {
     await expect(
       useCase.execute(new DeleteBrandCommand(1)),
     ).rejects.toBeInstanceOf(NotFoundError);
+    expect(brands.remove).not.toHaveBeenCalled();
+  });
+
+  it('rejects removing a brand that still has models', async () => {
+    brands.findById.mockResolvedValue(buildBrand());
+    brands.hasModels.mockResolvedValue(true);
+
+    await expect(
+      useCase.execute(new DeleteBrandCommand(1)),
+    ).rejects.toBeInstanceOf(ConflictError);
     expect(brands.remove).not.toHaveBeenCalled();
   });
 });
