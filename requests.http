@@ -1,0 +1,95 @@
+@baseUrl = http://localhost:3000
+
+### Login
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "nickname": "aivacol",
+  "password": "jV8a8r@DFXNT7#_Apcz"
+}
+
+###
+@token = {{login.response.body.accessToken}}
+
+### Usuário autenticado
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### Criar brand
+POST {{baseUrl}}/brands
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Nissan Motors"
+}
+
+### Listar brands
+GET {{baseUrl}}/brands?page=1&limit=10&name=chev
+Authorization: Bearer {{token}}
+
+### Atualizar brand
+PUT {{baseUrl}}/brands/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Chevrolet"
+}
+
+### Criar model
+POST {{baseUrl}}/models
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Spin",
+  "brandId": 1
+}
+
+### Listar models de uma brand
+GET {{baseUrl}}/models?brandId=1
+Authorization: Bearer {{token}}
+
+### Registrar veículo
+POST {{baseUrl}}/vehicles
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "licensePlate": "ABC1D23",
+  "chassis": "9BGKS48U0RG123456",
+  "renavam": "12345678900",
+  "year": 2024,
+  "modelId": 1
+}
+
+### Listar veículos com filtros
+GET {{baseUrl}}/vehicles?page=1&limit=10&brandId=1&year=2015
+Authorization: Bearer {{token}}
+
+### Consultar veículo
+GET {{baseUrl}}/vehicles/1
+Authorization: Bearer {{token}}
+
+### Atualizar veículo
+PUT {{baseUrl}}/vehicles/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "licensePlate": "ABC1D23",
+  "chassis": "9BGKS48U0RG123456",
+  "renavam": "12345678900",
+  "year": 2025,
+  "modelId": 1
+}
+
+### Remover veículo
+DELETE {{baseUrl}}/vehicles/1
+Authorization: Bearer {{token}}
+
+### Health check (público)
+GET {{baseUrl}}/health
