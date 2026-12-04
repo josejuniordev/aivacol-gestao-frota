@@ -8,6 +8,7 @@ export function createModelRepositoryMock(): jest.Mocked<ModelRepository> {
     search: jest.fn(),
     create: jest.fn(),
     update: jest.fn(),
+    hasVehicles: jest.fn(),
     remove: jest.fn(),
   };
 }

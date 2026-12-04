@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { FindOptionsWhere, Like, Repository } from 'typeorm';
+import { FindOptionsWhere, Raw, Repository } from 'typeorm';
 import { Page } from '../../../shared/application/pagination';
 import { Model } from '../domain/model';
 import {
@@ -33,7 +33,9 @@ export class TypeOrmModelRepository implements ModelRepository {
   async search(criteria: ModelSearchCriteria): Promise<Page<Model>> {
     const where: FindOptionsWhere<ModelEntity> = {};
     if (criteria.name) {
-      where.name = Like(`%${criteria.name}%`);
+      where.name = Raw((column) => `${column} LIKE :name`, {
+        name: `%${criteria.name}%`,
+      });
     }
     if (criteria.brandId) {
       where.brandId = criteria.brandId;
@@ -63,6 +65,16 @@ export class TypeOrmModelRepository implements ModelRepository {
       where: { id },
       relations: WITH_BRAND,
     });
+  }
+
+  async hasVehicles(id: number): Promise<boolean> {
+    const row = await this.repository.manager
+      .createQueryBuilder()
+      .select('1', 'found')
+      .from('vehicles', 'vehicle')
+      .where('vehicle.model_id = :id', { id })
+      .getRawOne();
+    return Boolean(row);
   }
 
   async remove(id: number): Promise<void> {

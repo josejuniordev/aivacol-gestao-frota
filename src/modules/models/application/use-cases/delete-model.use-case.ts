@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { UseCase } from '../../../../shared/application/use-case';
-import { NotFoundError } from '../../../../shared/domain/errors';
+import { ConflictError, NotFoundError } from '../../../../shared/domain/errors';
 import { ModelRepository } from '../../domain/model.repository';
 import { DeleteModelCommand } from '../commands/delete-model.command';
 
@@ -11,6 +11,12 @@ export class DeleteModelUseCase implements UseCase<DeleteModelCommand, void> {
   async execute(command: DeleteModelCommand): Promise<void> {
     if (!(await this.models.findById(command.id))) {
       throw new NotFoundError('Model', command.id);
+    }
+
+    if (await this.models.hasVehicles(command.id)) {
+      throw new ConflictError(
+        `Model '${command.id}' has vehicles and cannot be removed`,
+      );
     }
 
     await this.models.remove(command.id);

@@ -1,4 +1,4 @@
-import { NotFoundError } from '../../../../shared/domain/errors';
+import { ConflictError, NotFoundError } from '../../../../shared/domain/errors';
 import {
   buildModel,
   createModelRepositoryMock,
@@ -14,6 +14,7 @@ describe('DeleteModelUseCase', () => {
 
   it('removes an existing model', async () => {
     models.findById.mockResolvedValue(buildModel());
+    models.hasVehicles.mockResolvedValue(false);
 
     await useCase.execute(new DeleteModelCommand(1));
 
@@ -26,6 +27,16 @@ describe('DeleteModelUseCase', () => {
     await expect(
       useCase.execute(new DeleteModelCommand(1)),
     ).rejects.toBeInstanceOf(NotFoundError);
+    expect(models.remove).not.toHaveBeenCalled();
+  });
+
+  it('rejects removing a model that still has vehicles', async () => {
+    models.findById.mockResolvedValue(buildModel());
+    models.hasVehicles.mockResolvedValue(true);
+
+    await expect(
+      useCase.execute(new DeleteModelCommand(1)),
+    ).rejects.toBeInstanceOf(ConflictError);
     expect(models.remove).not.toHaveBeenCalled();
   });
 });
