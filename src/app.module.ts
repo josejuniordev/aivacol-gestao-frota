@@ -1,10 +1,24 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { AppConfig, configuration } from './config/configuration';
+import { envValidationSchema } from './config/env.validation';
+import { HealthController } from './health/health.controller';
+import { buildTypeOrmOptions } from './shared/infra/database/typeorm.options';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      load: [configuration],
+      validationSchema: envValidationSchema,
+    }),
+    TypeOrmModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService<AppConfig, true>) =>
+        buildTypeOrmOptions(config.get('database', { infer: true })),
+    }),
+  ],
+  controllers: [HealthController],
 })
 export class AppModule {}
