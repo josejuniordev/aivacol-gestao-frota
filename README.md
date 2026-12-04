@@ -116,6 +116,8 @@ Decisões:
 - **`created_by`.** É uma chave estrangeira para `users.id` e guarda o usuário autenticado que criou o registro. As respostas trazem o objeto `createdBy: { id, nickname }`. O usuário `aivacol` é criado pelo seed sem criador (`created_by` nulo), e os demais dados do seed são atribuídos a ele.
 - **Rota pública.** Todas as rotas exigem JWT, exceto `POST /auth/login` e `GET /health`. O `/health` não expõe dados e serve aos healthchecks do Docker.
 
+Os fluxos principais (ciclo de vida da requisição, cache e auditoria) estão detalhados com diagramas em [`docs/arquitetura.md`](docs/arquitetura.md).
+
 ## Modelo de dados
 
 `brands` 1 — N `models` 1 — N `vehicles`
@@ -162,6 +164,8 @@ As listagens retornam `{ items, total, page, limit }`, com `limit` máximo de 10
 
 ## Cache (Redis)
 
+Os diagramas de leitura, escrita e invalidação estão em [`docs/arquitetura.md`](docs/arquitetura.md#2-cache-de-veículos-redis).
+
 - As consultas de veículos (`GET /vehicles` e `GET /vehicles/:id`) usam o decorator `@Cached({ namespace, ttlConfigKey, perUser? })`.
 - A chave é composta por namespace, versão do namespace, método, rota e querystring ordenada. Com `perUser: true`, o id do usuário entra na chave.
 - A expiração vem de `CACHE_VEHICLES_TTL`.
@@ -170,6 +174,8 @@ As listagens retornam `{ items, total, page, limit }`, com `limit` máximo de 10
 - Limitação: a invalidação acontece no nível do controller. Uma escrita feita fora das rotas HTTP não invalida o cache.
 
 ## Mensageria e auditoria
+
+O desenho das filas, o fluxo de uma mensagem e o tratamento de falhas estão em [`docs/arquitetura.md`](docs/arquitetura.md#3-auditoria-por-mensageria).
 
 Cada requisição (exceto `/health`) gera um evento publicado no exchange `fleet.events` do RabbitMQ, com a routing key `audit.request`. O evento traz método, rota, querystring, corpo, status, duração, usuário, IP e user agent. Campos cujo nome contém `password`, `secret`, `token` ou `authorization` são substituídos por `[REDACTED]`.
 
